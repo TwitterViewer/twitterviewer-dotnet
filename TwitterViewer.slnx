@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/TwitterViewer/TwitterViewer.csproj" />
+  <Project Path="tests/TwitterViewer.Tests/TwitterViewer.Tests.csproj" />
+</Solution>

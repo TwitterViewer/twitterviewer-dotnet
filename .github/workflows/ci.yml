@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet build TwitterViewer.slnx -c Release
+      - run: dotnet test --solution TwitterViewer.slnx -c Release --no-build
+      # The same tests against the netstandard2.0 build.
+      - run: dotnet test --solution TwitterViewer.slnx -c Release -p:TestNetStandard=true
+      - run: dotnet pack src/TwitterViewer/TwitterViewer.csproj -c Release -o artifacts

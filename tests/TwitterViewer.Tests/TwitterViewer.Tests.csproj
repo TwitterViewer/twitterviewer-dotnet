@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Lets the tests run where only a newer runtime is installed. -->
+    <RollForward>Major</RollForward>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <!-- The netstandard2.0 build is compiled against this package, not the one built into .NET 8. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.15" Condition="'$(TestNetStandard)' == 'true'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- dotnet test -p:TestNetStandard=true runs the same tests against the netstandard2.0 build. -->
+    <ProjectReference Include="../../src/TwitterViewer/TwitterViewer.csproj" Condition="'$(TestNetStandard)' != 'true'" />
+    <ProjectReference Include="../../src/TwitterViewer/TwitterViewer.csproj" Condition="'$(TestNetStandard)' == 'true'" SetTargetFramework="TargetFramework=netstandard2.0" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepositoryRoot</_Parameter1>
+      <_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../'))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
