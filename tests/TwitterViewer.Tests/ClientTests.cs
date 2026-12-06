@@ -42,7 +42,7 @@ public sealed class ClientTests
         Assert.Equal("Bearer tv_live_test", request.Headers["Authorization"]);
         Assert.Equal("application/json", request.Headers["Accept"]);
         Assert.Equal("application/json", request.Headers["Content-Type"]);
-        Assert.Equal("twitterviewer-dotnet/0.1.0", request.Headers["User-Agent"]);
+        Assert.Equal("twitterviewer-dotnet/0.1.1", request.Headers["User-Agent"]);
         AssertJson(
             """
             {"url":"https://x.com/NASA/status/1","scope":"conversation","format":"obsidian","stats":"root","max":50,

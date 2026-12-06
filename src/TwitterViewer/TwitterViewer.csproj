@@ -4,7 +4,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <PackageId>TwitterViewer</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Title>TwitterViewer</Title>
     <Authors>TwitterViewer</Authors>
     <Company>TwitterViewer</Company>
